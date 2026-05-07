@@ -1,0 +1,17 @@
+<%- include('partials/head') %>
+<%- include('partials/navbar') %>
+    <h1>Browsing the <%=name%> Subreddit</h1>
+    <h2><%= description%></h2>
+    <h2>Total Subscribers: <%= subscribers%></h2>
+    <hr>
+
+    <% for(let post of posts) { %>
+        <article>
+            <p><%= post.title %> - by <b><%= post.author %></b></p>
+            <% if(post.img) { %>
+                <img src="<%= post.img %>">
+            <% } %>
+        </article>
+    <% } %>
+
+    <%- include('partials/footer') %>
